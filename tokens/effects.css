@@ -1,0 +1,42 @@
+/* ============================================================
+   EFFECTS — radii, borders, shadows.
+   Soft, low-contrast elevation. Cards lean on 1px borders + a
+   whisper of shadow rather than heavy drops. Friendly, not flat.
+   ============================================================ */
+:root {
+  /* Corner radii */
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   20px;
+  --radius-2xl:  28px;
+  --radius-full: 999px;
+
+  /* Border widths */
+  --border-width:      1px;
+  --border-width-thick:1.5px;
+
+  /* Shadows (light) */
+  --shadow-xs: 0 1px 2px rgba(11, 14, 15, 0.05);
+  --shadow-sm: 0 1px 3px rgba(11, 14, 15, 0.07), 0 1px 2px rgba(11, 14, 15, 0.04);
+  --shadow-md: 0 4px 12px rgba(11, 14, 15, 0.08), 0 2px 4px rgba(11, 14, 15, 0.05);
+  --shadow-lg: 0 12px 28px rgba(11, 14, 15, 0.12), 0 4px 8px rgba(11, 14, 15, 0.06);
+  --shadow-xl: 0 24px 56px rgba(11, 14, 15, 0.18);
+
+  /* Focus ring */
+  --ring-width: 3px;
+  --ring:       0 0 0 var(--ring-width) var(--brand-ring);
+
+  /* The PDF page itself — the hero object of the product */
+  --page-shadow: 0 2px 8px rgba(11, 14, 15, 0.12), 0 8px 24px rgba(11, 14, 15, 0.10);
+}
+
+[data-theme="dark"] {
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.6), 0 4px 8px rgba(0, 0, 0, 0.45);
+  --shadow-xl: 0 24px 56px rgba(0, 0, 0, 0.7);
+  --page-shadow: 0 2px 8px rgba(0, 0, 0, 0.6), 0 8px 24px rgba(0, 0, 0, 0.5);
+}

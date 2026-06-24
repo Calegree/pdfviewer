@@ -1,0 +1,134 @@
+/* ============================================================
+   COLORS
+   Base palette (raw scales) + semantic aliases.
+   Light is the default; dark overrides live in [data-theme="dark"].
+   PDFViewer's accent is a calm emerald — friendly, trustworthy,
+   never shouty. Neutrals are a cool true-gray for a Swiss feel.
+   ============================================================ */
+:root {
+  /* --- Brand: Emerald --- */
+  --emerald-50:  #ECFDF5;
+  --emerald-100: #D1FAE5;
+  --emerald-200: #A7F3D0;
+  --emerald-300: #6EE7B7;
+  --emerald-400: #34D399;
+  --emerald-500: #10B981;
+  --emerald-600: #059669; /* primary */
+  --emerald-700: #047857;
+  --emerald-800: #065F46;
+  --emerald-900: #064E3B;
+
+  /* --- Neutral: cool gray --- */
+  --gray-0:   #FFFFFF;
+  --gray-50:  #F7F8F8;
+  --gray-100: #EEF0F1;
+  --gray-200: #E2E5E7;
+  --gray-300: #CDD2D5;
+  --gray-400: #9BA3A8;
+  --gray-500: #6B7479;
+  --gray-600: #4B5358;
+  --gray-700: #353B3F;
+  --gray-800: #22272A;
+  --gray-900: #14181A;
+  --gray-950: #0B0E0F;
+
+  /* --- Semantic hues --- */
+  --red-500:    #DC2626;
+  --red-600:    #B91C1C;
+  --amber-500:  #D97706;
+  --amber-600:  #B45309;
+  --blue-500:   #2563EB;
+  --blue-600:   #1D4ED8;
+
+  /* Annotation / highlight palette (PDF markup) */
+  --hl-yellow: #FDE68A;
+  --hl-green:  #BBF7D0;
+  --hl-blue:   #BFDBFE;
+  --hl-pink:   #FBCFE8;
+
+  /* ===== Semantic aliases — LIGHT ===== */
+  --brand:            var(--emerald-600);
+  --brand-hover:      var(--emerald-700);
+  --brand-active:     var(--emerald-800);
+  --brand-subtle:     var(--emerald-50);
+  --brand-subtle-2:   var(--emerald-100);
+  --on-brand:         #FFFFFF;
+  --brand-ring:       color-mix(in srgb, var(--emerald-600) 35%, transparent);
+
+  --surface-page:     var(--gray-100);  /* the reader canvas behind a page */
+  --surface-app:      var(--gray-50);   /* app chrome background */
+  --surface-card:     var(--gray-0);
+  --surface-raised:   var(--gray-0);
+  --surface-sunken:   var(--gray-50);
+  --surface-inverse:  var(--gray-900);
+  --surface-overlay:  color-mix(in srgb, var(--gray-950) 55%, transparent);
+
+  --text-primary:     var(--gray-900);
+  --text-secondary:   var(--gray-600);
+  --text-tertiary:    var(--gray-500);
+  --text-disabled:    var(--gray-400);
+  --text-on-inverse:  var(--gray-50);
+  --text-link:        var(--emerald-700);
+
+  --border-subtle:    var(--gray-200);
+  --border-default:   var(--gray-300);
+  --border-strong:    var(--gray-400);
+  --border-focus:     var(--emerald-600);
+
+  --icon-default:     var(--gray-600);
+  --icon-muted:       var(--gray-400);
+
+  --success:          var(--emerald-600);
+  --success-subtle:   var(--emerald-50);
+  --danger:           var(--red-500);
+  --danger-hover:     var(--red-600);
+  --danger-subtle:    #FEF2F2;
+  --warning:          var(--amber-500);
+  --warning-subtle:   #FFFBEB;
+  --info:             var(--blue-500);
+  --info-subtle:      #EFF6FF;
+}
+
+/* ===== Semantic aliases — DARK ===== */
+[data-theme="dark"] {
+  --brand:            var(--emerald-500);
+  --brand-hover:      var(--emerald-400);
+  --brand-active:     var(--emerald-300);
+  --brand-subtle:     color-mix(in srgb, var(--emerald-500) 16%, var(--gray-950));
+  --brand-subtle-2:   color-mix(in srgb, var(--emerald-500) 24%, var(--gray-950));
+  --on-brand:         #04130D;
+  --brand-ring:       color-mix(in srgb, var(--emerald-500) 45%, transparent);
+
+  --surface-page:     #060809;
+  --surface-app:      var(--gray-950);
+  --surface-card:     var(--gray-900);
+  --surface-raised:   var(--gray-800);
+  --surface-sunken:   #090C0D;
+  --surface-inverse:  var(--gray-50);
+  --surface-overlay:  color-mix(in srgb, #000 65%, transparent);
+
+  --text-primary:     var(--gray-50);
+  --text-secondary:   var(--gray-300);
+  --text-tertiary:    var(--gray-400);
+  --text-disabled:    var(--gray-600);
+  --text-on-inverse:  var(--gray-900);
+  --text-link:        var(--emerald-400);
+
+  --border-subtle:    color-mix(in srgb, var(--gray-50) 8%, transparent);
+  --border-default:   color-mix(in srgb, var(--gray-50) 14%, transparent);
+  --border-strong:    color-mix(in srgb, var(--gray-50) 24%, transparent);
+  --border-focus:     var(--emerald-500);
+
+  --icon-default:     var(--gray-300);
+  --icon-muted:       var(--gray-500);
+
+  --success:          var(--emerald-500);
+  --success-subtle:   color-mix(in srgb, var(--emerald-500) 16%, var(--gray-950));
+  --danger:           #F87171;
+  --danger-hover:     #FCA5A5;
+  --danger-subtle:    color-mix(in srgb, #F87171 16%, var(--gray-950));
+  --warning:          #FBBF24;
+  --warning-subtle:   color-mix(in srgb, #FBBF24 16%, var(--gray-950));
+  --info:             #60A5FA;
+  --info-subtle:      color-mix(in srgb, #60A5FA 16%, var(--gray-950));
+}

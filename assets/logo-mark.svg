@@ -1,0 +1,7 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PDFViewer logo">
+  <rect width="48" height="48" rx="12" fill="#059669"></rect>
+  <path d="M16 13.5C16 12.6716 16.6716 12 17.5 12H27L33 18V34.5C33 35.3284 32.3284 36 31.5 36H17.5C16.6716 36 16 35.3284 16 34.5V13.5Z" fill="white"></path>
+  <path d="M27 12L33 18H28.5C27.6716 18 27 17.3284 27 16.5V12Z" fill="#A7F3D0"></path>
+  <rect x="19.5" y="23" width="10" height="2.25" rx="1.125" fill="#059669"></rect>
+  <rect x="19.5" y="27.5" width="7" height="2.25" rx="1.125" fill="#6EE7B7"></rect>
+</svg>

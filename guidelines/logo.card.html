@@ -1,0 +1,23 @@
+<!-- @dsCard group="Brand" viewport="700x220" name="Logo" subtitle="Mark + wordmark, light and dark lockups" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" /><link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-sans); display:grid; grid-template-columns: 1fr 1fr; }
+  .pane { padding: var(--space-8); display:flex; flex-direction:column; gap: var(--space-5); align-items:flex-start; justify-content:center; }
+  .light { background: var(--surface-card); }
+  .dark { background: var(--gray-950); }
+  img { display:block; }
+  .over { font-size: var(--fs-micro); font-weight: var(--fw-semibold); letter-spacing: var(--ls-caps); text-transform: uppercase; }
+</style></head>
+<body>
+  <div class="pane light">
+    <span class="over" style="color:var(--text-tertiary)">On light</span>
+    <img src="../assets/wordmark.svg" alt="PDFViewer" height="36" />
+    <img src="../assets/logo-mark.svg" alt="PDFViewer mark" height="44" />
+  </div>
+  <div class="pane dark">
+    <span class="over" style="color:var(--gray-400)">On dark</span>
+    <img src="../assets/wordmark-dark.svg" alt="PDFViewer" height="36" />
+    <img src="../assets/logo-mark.svg" alt="PDFViewer mark" height="44" />
+  </div>
+</body></html>

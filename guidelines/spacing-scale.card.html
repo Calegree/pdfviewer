@@ -1,0 +1,19 @@
+<!-- @dsCard group="Spacing" viewport="700x180" name="Spacing scale" subtitle="4px base grid, --space-1 through --space-16" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" /><link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--surface-card); padding: var(--space-6); }
+  .item { display:flex; align-items:center; gap: var(--space-4); margin-bottom: var(--space-3); }
+  .bar { background: var(--brand); height: 14px; border-radius: var(--radius-xs); }
+  .n { font-family: var(--font-mono); font-size: var(--fs-caption); color: var(--text-tertiary); width: 130px; }
+</style></head>
+<body>
+  <div class="item"><span class="n">--space-1 · 4</span><div class="bar" style="width:4px"></div></div>
+  <div class="item"><span class="n">--space-2 · 8</span><div class="bar" style="width:8px"></div></div>
+  <div class="item"><span class="n">--space-3 · 12</span><div class="bar" style="width:12px"></div></div>
+  <div class="item"><span class="n">--space-4 · 16</span><div class="bar" style="width:16px"></div></div>
+  <div class="item"><span class="n">--space-6 · 24</span><div class="bar" style="width:24px"></div></div>
+  <div class="item"><span class="n">--space-8 · 32</span><div class="bar" style="width:32px"></div></div>
+  <div class="item"><span class="n">--space-12 · 48</span><div class="bar" style="width:48px"></div></div>
+  <div class="item"><span class="n">--space-16 · 64</span><div class="bar" style="width:64px"></div></div>
+</body></html>

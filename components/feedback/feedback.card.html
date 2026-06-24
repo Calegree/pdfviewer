@@ -1,0 +1,34 @@
+<!-- @dsCard group="Components" viewport="700x200" name="Progress" subtitle="Determinate and indeterminate loading bars" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../styles.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--surface-app); color: var(--text-primary); padding: var(--space-6); }
+  .col { display: flex; flex-direction: column; gap: var(--space-5); max-width: 420px; }
+  .lbl { font-size: var(--fs-caption); color: var(--text-tertiary); margin-bottom: var(--space-2); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+  const { ProgressBar } = window.PDFViewerDesignSystem_a39cce;
+  function Demo() {
+    return (
+      <div className="col">
+        <div><div className="lbl">Rendering document — indeterminate</div><ProgressBar /></div>
+        <div><div className="lbl">Uploading — 64%</div><ProgressBar value={64} /></div>
+        <div><div className="lbl">Complete — large, success</div><ProgressBar value={100} tone="success" size="lg" /></div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(<Demo />);
+</script>
+</body>
+</html>

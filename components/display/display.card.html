@@ -1,0 +1,59 @@
+<!-- @dsCard group="Components" viewport="700x280" name="Cards, Badges & Avatars" subtitle="Surface container, status pills, user avatars" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../styles.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--surface-app); color: var(--text-primary); padding: var(--space-6); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-5); }
+  .lbl { width: 100%; font-size: var(--fs-micro); font-weight: var(--fw-semibold); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--text-tertiary); margin-bottom: var(--space-1); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+  const { Card, Badge, Avatar } = window.PDFViewerDesignSystem_a39cce;
+  function Demo() {
+    return (
+      <div>
+        <div className="row">
+          <span className="lbl">Badges</span>
+          <Badge tone="brand">PDF</Badge>
+          <Badge tone="success" dot>Synced</Badge>
+          <Badge tone="warning">Draft</Badge>
+          <Badge tone="danger" dot>Failed</Badge>
+          <Badge tone="info">12 notes</Badge>
+          <Badge tone="neutral" variant="outline">Read-only</Badge>
+        </div>
+        <div className="row">
+          <span className="lbl">Avatars</span>
+          <Avatar name="Maya Okonkwo" size="lg" />
+          <Avatar name="Sam Lee" />
+          <Avatar name="Tom Vasquez" size="sm" />
+          <Avatar name="Aria Patel" size="xs" />
+        </div>
+        <div className="row">
+          <span className="lbl">Cards</span>
+          <Card style={{ width: 200 }}>
+            <div style={{ fontWeight: 600, marginBottom: 4 }}>Static card</div>
+            <div style={{ color: "var(--text-tertiary)", fontSize: "var(--fs-sm)" }}>Subtle border + soft shadow.</div>
+          </Card>
+          <Card interactive style={{ width: 200 }}>
+            <div style={{ fontWeight: 600, marginBottom: 4 }}>Interactive tile</div>
+            <div style={{ color: "var(--text-tertiary)", fontSize: "var(--fs-sm)" }}>Hover me to lift.</div>
+          </Card>
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(<Demo />);
+</script>
+</body>
+</html>

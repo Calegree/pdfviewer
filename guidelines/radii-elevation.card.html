@@ -1,0 +1,33 @@
+<!-- @dsCard group="Spacing" viewport="700x170" name="Radii & elevation" subtitle="Corner radii and the soft shadow scale" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" /><link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--surface-app); padding: var(--space-6); display:flex; flex-direction:column; gap: var(--space-6); }
+  .row { display:flex; gap: var(--space-4); align-items:flex-end; }
+  .sw { display:flex; flex-direction:column; gap: var(--space-2); align-items:center; }
+  .box { width: 72px; height: 52px; background: var(--surface-card); border: 1px solid var(--border-subtle); }
+  .n { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--text-tertiary); }
+  .over { font-size: var(--fs-micro); font-weight: var(--fw-semibold); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--text-tertiary); margin-bottom: var(--space-1); }
+</style></head>
+<body>
+  <div>
+    <div class="over">Radii</div>
+    <div class="row">
+      <div class="sw"><div class="box" style="border-radius:var(--radius-sm)"></div><span class="n">sm 6</span></div>
+      <div class="sw"><div class="box" style="border-radius:var(--radius-md)"></div><span class="n">md 10</span></div>
+      <div class="sw"><div class="box" style="border-radius:var(--radius-lg)"></div><span class="n">lg 14</span></div>
+      <div class="sw"><div class="box" style="border-radius:var(--radius-xl)"></div><span class="n">xl 20</span></div>
+      <div class="sw"><div class="box" style="border-radius:var(--radius-full)"></div><span class="n">full</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="over">Elevation</div>
+    <div class="row">
+      <div class="sw"><div class="box" style="border-radius:var(--radius-md);box-shadow:var(--shadow-xs);border:none"></div><span class="n">xs</span></div>
+      <div class="sw"><div class="box" style="border-radius:var(--radius-md);box-shadow:var(--shadow-sm);border:none"></div><span class="n">sm</span></div>
+      <div class="sw"><div class="box" style="border-radius:var(--radius-md);box-shadow:var(--shadow-md);border:none"></div><span class="n">md</span></div>
+      <div class="sw"><div class="box" style="border-radius:var(--radius-md);box-shadow:var(--shadow-lg);border:none"></div><span class="n">lg</span></div>
+      <div class="sw"><div class="box" style="border-radius:var(--radius-md);box-shadow:var(--page-shadow);border:none"></div><span class="n">page</span></div>
+    </div>
+  </div>
+</body></html>

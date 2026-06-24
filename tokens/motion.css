@@ -1,0 +1,30 @@
+/* ============================================================
+   MOTION
+   Quick, confident, no bounce. Reading tools should feel
+   instant. Easing is a gentle ease-out for entrances.
+   ============================================================ */
+:root {
+  --dur-instant: 80ms;  /* @kind other */
+  --dur-fast:    140ms; /* @kind other */
+  --dur-normal:  220ms; /* @kind other */
+  --dur-slow:    320ms; /* @kind other */
+
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1); /* @kind other */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* @kind other */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1); /* @kind other */
+
+  --transition-control: background-color var(--dur-fast) var(--ease-standard),
+                         border-color var(--dur-fast) var(--ease-standard),
+                         color var(--dur-fast) var(--ease-standard),
+                         box-shadow var(--dur-fast) var(--ease-standard),
+                         transform var(--dur-fast) var(--ease-standard); /* @kind other */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 0ms; /* @kind other */
+    --dur-fast: 0ms; /* @kind other */
+    --dur-normal: 0ms; /* @kind other */
+    --dur-slow: 0ms; /* @kind other */
+  }
+}

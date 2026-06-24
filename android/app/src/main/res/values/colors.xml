@@ -1,0 +1,5 @@
+<resources>
+    <!-- Mirrors surface-app (gray-50) so the pre-Compose window matches. -->
+    <color name="surface_app">#F7F8F8</color>
+    <color name="ic_launcher_background">#059669</color>
+</resources>

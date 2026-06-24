@@ -1,0 +1,50 @@
+<!-- @dsCard group="Components" viewport="700x320" name="Form controls" subtitle="Input, Checkbox, Switch — focus, error and checked states" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../styles.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--surface-app); color: var(--text-primary); padding: var(--space-6); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); align-items: start; }
+  .col { display: flex; flex-direction: column; gap: var(--space-4); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+  const { Input, Checkbox, Switch } = window.PDFViewerDesignSystem_a39cce;
+  const Ic = ({ n }) => <i data-lucide={n} style={{ width: 16, height: 16 }} />;
+
+  function Demo() {
+    const [c1, setC1] = React.useState(true);
+    const [c2, setC2] = React.useState(false);
+    const [s1, setS1] = React.useState(true);
+    const [s2, setS2] = React.useState(false);
+    return (
+      <div className="grid">
+        <div className="col">
+          <Input label="Document name" defaultValue="Q3 Financials.pdf" />
+          <Input leadingIcon={<Ic n="search" />} placeholder="Search in document" />
+          <Input label="Email" error helperText="Enter a valid email" defaultValue="not-an-email" />
+        </div>
+        <div className="col">
+          <Checkbox checked={c1} onChange={setC1} label="Include annotations" />
+          <Checkbox checked={c2} onChange={setC2} label="Flatten form fields" />
+          <Switch checked={s1} onChange={setS1} label="Continuous scroll" />
+          <Switch checked={s2} onChange={setS2} label="Dark theme" />
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(<Demo />);
+  setTimeout(() => window.lucide && window.lucide.createIcons(), 60);
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!-- @dsCard group="Reader" viewport="440x880" name="PDF Reader (mobile)" subtitle="Library → reader → search → highlight, interactive" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PDFViewer — Reader UI Kit</title>
+<link rel="stylesheet" href="../../styles.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--gray-100);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 20px; box-sizing: border-box;
+  }
+  .phone {
+    width: 390px; height: 844px; position: relative;
+    background: var(--surface-app);
+    border-radius: 44px;
+    box-shadow: 0 0 0 11px #1c1f22, 0 0 0 13px #2c3034, var(--shadow-xl);
+    overflow: hidden;
+  }
+  .screen { position: absolute; inset: 0; display: flex; flex-direction: column; padding-top: 50px; }
+  .statusbar {
+    position: absolute; top: 0; left: 0; right: 0; height: 50px; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 28px; pointer-events: none;
+    font-size: 14px; font-weight: var(--fw-semibold); color: var(--text-primary);
+  }
+  .statusbar .icons { display: flex; gap: 6px; align-items: center; }
+  .home-indicator { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 3px; background: var(--text-primary); opacity: 0.32; z-index: 20; }
+  .body-fill { flex: 1; min-height: 0; }
+  @keyframes pv-sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  @keyframes pv-pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+  @keyframes pv-spin { to { transform: rotate(360deg); } }
+  /* Base state is the visible end-state; entrance only when motion is allowed
+     (keeps sheets visible under prefers-reduced-motion and in capture tools). */
+  @media (prefers-reduced-motion: no-preference) {
+    .pv-anim-sheet { animation: pv-sheet-up var(--dur-normal) var(--ease-out); }
+    .pv-anim-pop { animation: pv-pop var(--dur-fast) var(--ease-out); }
+  }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar">
+    <span>9:41</span>
+    <span class="icons">
+      <i data-lucide="signal" style="width:16px;height:16px"></i>
+      <i data-lucide="wifi" style="width:16px;height:16px"></i>
+      <i data-lucide="battery-full" style="width:18px;height:18px"></i>
+    </span>
+  </div>
+  <div class="screen"><div class="body-fill" id="root"></div></div>
+  <div class="home-indicator"></div>
+</div>
+
+<script src="shared.jsx" type="text/babel"></script>
+<script src="SignFlow.jsx" type="text/babel"></script>
+<script src="LibraryScreen.jsx" type="text/babel"></script>
+<script src="ReaderScreen.jsx" type="text/babel"></script>
+<script type="text/babel" data-presets="env,react">
+  function App() {
+    const [doc, setDoc] = React.useState(null);
+    React.useEffect(() => {
+      const id = setTimeout(() => window.lucide && window.lucide.createIcons(), 30);
+      return () => clearTimeout(id);
+    });
+    if (doc) return React.createElement(window.ReaderScreen, { doc, onBack: () => setDoc(null) });
+    return React.createElement(window.LibraryScreen, { onOpen: setDoc });
+  }
+  function mount() {
+    if (!window.LibraryScreen || !window.ReaderScreen || !window.ReaderKit || !window.SignFlow || !window.PDFViewerDesignSystem_a39cce) {
+      return setTimeout(mount, 40);
+    }
+    ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
+  }
+  mount();
+</script>
+</body>
+</html>
